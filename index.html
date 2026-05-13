@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gráfico de Ventas</title>
+
+  <!-- Librería Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#f4f4f4;
+      padding:20px;
+    }
+
+    .container{
+      width:800px;
+      margin:auto;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2{
+      text-align:center;
+    }
+
+    input, button{
+      padding:10px;
+      margin:5px;
+    }
+
+    button{
+      background:#007bff;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    canvas{
+      margin-top:30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h2>Registro de Ventas</h2>
+
+  <input type="text" id="mes" placeholder="Mes">
+  <input type="number" id="venta" placeholder="Ventas">
+
+  <button onclick="agregarVenta()">
+    Agregar
+  </button>
+
+  <!-- Gráfico incrustado -->
+  <canvas id="graficoVentas"></canvas>
+
+</div>
+
+<script>
+
+  // Arrays que almacenan la información
+  const meses = [];
+  const ventas = [];
+
+  // Crear gráfico
+  const ctx = document.getElementById('graficoVentas');
+
+  const grafico = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: meses,
+      datasets: [{
+        label: 'Ventas por Mes',
+        data: ventas,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+
+  // Función para agregar datos
+  function agregarVenta(){
+
+    const mes = document.getElementById('mes').value;
+    const venta = document.getElementById('venta').value;
+
+    if(mes === '' || venta === ''){
+      alert("Complete los campos");
+      return;
+    }
+
+    // Guardar datos
+    meses.push(mes);
+    ventas.push(parseInt(venta));
+
+    // Actualizar gráfico
+    grafico.update();
+
+    // Limpiar inputs
+    document.getElementById('mes').value = '';
+    document.getElementById('venta').value = '';
+  }
+
+</script>
+
+</body>
+</html>
